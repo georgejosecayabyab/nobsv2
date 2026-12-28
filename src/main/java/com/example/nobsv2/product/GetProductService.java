@@ -1,13 +1,15 @@
 package com.example.nobsv2.product;
 
+import com.example.nobsv2.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
-public class GetProductService {
+public class GetProductService implements Query<Void, String> {
 
-    public ResponseEntity<String> execute(){
+    @Override
+    public ResponseEntity<String> execute(Void input) {
         return ResponseEntity.status(HttpStatus.OK).body("Product Retrieved");
     }
 }

@@ -1,42 +1,44 @@
 package com.example.nobsv2.product;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class ProductController {
 
-    @Autowired
-    private CreateProductService createProductService;
+    private final CreateProductService createProductService;
+    private final UpdateProductService updateProductService;
+    private final GetProductService getProductService;
+    private final DeleteProductService deleteProductService;
 
-    @Autowired
-    private UpdateProductService updateProductService;
+    public ProductController(CreateProductService createProductService,
+                             UpdateProductService updateProductService,
+                             GetProductService getProductService,
+                             DeleteProductService deleteProductService) {
+        this.createProductService = createProductService;
+        this.updateProductService = updateProductService;
+        this.getProductService = getProductService;
+        this.deleteProductService = deleteProductService;
+    }
 
-    @Autowired
-    private GetProductService getProductService;
-
-    @Autowired
-    private DeleteProductService deleteProductService;
 
     @PostMapping
     public ResponseEntity<String> createProduct(){
-        return createProductService.execute();
+        return createProductService.execute(null);
     }
 
     @GetMapping
     public ResponseEntity<String> getProduct(){
-        return getProductService.execute();
+        return getProductService.execute(null);
     }
 
     @PutMapping
     public ResponseEntity<String> updateProduct(){
-        return updateProductService.execute();
+        return updateProductService.execute(null);
     }
 
     @DeleteMapping
     public ResponseEntity<String> deleteProduct(){
-        return deleteProductService.execute();
+        return deleteProductService.execute(null);
     }
 }
