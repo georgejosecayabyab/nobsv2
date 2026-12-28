@@ -1,27 +1,42 @@
 package com.example.nobsv2.product;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class ProductController {
 
+    @Autowired
+    private CreateProductService createProductService;
+
+    @Autowired
+    private UpdateProductService updateProductService;
+
+    @Autowired
+    private GetProductService getProductService;
+
+    @Autowired
+    private DeleteProductService deleteProductService;
+
     @PostMapping
-    public String createProduct(){
-        return "Product Created";
+    public ResponseEntity<String> createProduct(){
+        return createProductService.execute();
     }
 
     @GetMapping
-    public String getProduct(){
-        return "Product Retrieved";
+    public ResponseEntity<String> getProduct(){
+        return getProductService.execute();
     }
 
     @PutMapping
-    public String updateProduct(){
-        return "Product updated";
+    public ResponseEntity<String> updateProduct(){
+        return updateProductService.execute();
     }
 
     @DeleteMapping
-    public String deleteProduct(){
-        return "Product deleted";
+    public ResponseEntity<String> deleteProduct(){
+        return deleteProductService.execute();
     }
 }
