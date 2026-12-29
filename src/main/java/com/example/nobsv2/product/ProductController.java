@@ -1,5 +1,9 @@
 package com.example.nobsv2.product;
 
+import com.example.nobsv2.product.services.CreateProductService;
+import com.example.nobsv2.product.services.DeleteProductService;
+import com.example.nobsv2.product.services.GetProductService;
+import com.example.nobsv2.product.services.UpdateProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

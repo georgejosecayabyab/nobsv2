@@ -1,4 +1,4 @@
-package com.example.nobsv2.product;
+package com.example.nobsv2.product.services;
 
 import com.example.nobsv2.Command;
 import org.springframework.http.HttpStatus;
