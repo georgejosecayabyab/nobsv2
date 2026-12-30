@@ -1,39 +1,49 @@
 package com.example.nobsv2.product;
 
-import com.example.nobsv2.product.services.CreateProductService;
-import com.example.nobsv2.product.services.DeleteProductService;
-import com.example.nobsv2.product.services.GetProductService;
-import com.example.nobsv2.product.services.UpdateProductService;
+import com.example.nobsv2.product.model.Product;
+import com.example.nobsv2.product.model.ProductDTO;
+import com.example.nobsv2.product.services.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class ProductController {
 
     private final CreateProductService createProductService;
     private final UpdateProductService updateProductService;
-    private final GetProductService getProductService;
+    private final GetAllProductsService getAllProductsService;
+    private final GetProductByIdService getProductByIdService;
     private final DeleteProductService deleteProductService;
 
     public ProductController(CreateProductService createProductService,
                              UpdateProductService updateProductService,
-                             GetProductService getProductService,
+                             GetAllProductsService getAllProductsService,
+                             GetProductByIdService getProductByIdService,
                              DeleteProductService deleteProductService) {
         this.createProductService = createProductService;
         this.updateProductService = updateProductService;
-        this.getProductService = getProductService;
+        this.getAllProductsService = getAllProductsService;
+        this.getProductByIdService = getProductByIdService;
         this.deleteProductService = deleteProductService;
     }
 
 
     @PostMapping
-    public ResponseEntity<String> createProduct(){
-        return createProductService.execute(null);
+    public ResponseEntity<ProductDTO> createProduct(@RequestBody Product product){
+        return createProductService.execute(product);
     }
 
     @GetMapping
-    public ResponseEntity<String> getProduct(){
-        return getProductService.execute(null);
+    public ResponseEntity<List<ProductDTO>> getAllProducts(){
+        return getAllProductsService.execute(null);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductDTO> getProductById(@PathVariable Integer id){
+
+        return getProductByIdService.execute(id);
     }
 
     @PutMapping
