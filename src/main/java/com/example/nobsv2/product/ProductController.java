@@ -2,6 +2,7 @@ package com.example.nobsv2.product;
 
 import com.example.nobsv2.product.model.Product;
 import com.example.nobsv2.product.model.ProductDTO;
+import com.example.nobsv2.product.model.UpdateProductCommand;
 import com.example.nobsv2.product.services.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -30,29 +31,31 @@ public class ProductController {
     }
 
 
-    @PostMapping
+    @PostMapping("/product")
     public ResponseEntity<ProductDTO> createProduct(@RequestBody Product product){
         return createProductService.execute(product);
     }
 
-    @GetMapping
+    @GetMapping("/products")
     public ResponseEntity<List<ProductDTO>> getAllProducts(){
         return getAllProductsService.execute(null);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/product/{id}")
     public ResponseEntity<ProductDTO> getProductById(@PathVariable Integer id){
 
         return getProductByIdService.execute(id);
     }
 
-    @PutMapping
-    public ResponseEntity<String> updateProduct(){
-        return updateProductService.execute(null);
+    @PutMapping("/product/{id}")
+    public ResponseEntity<ProductDTO> updateProduct(@PathVariable Integer id, @RequestBody Product product){
+
+        return updateProductService.execute(new UpdateProductCommand(id, product));
     }
 
-    @DeleteMapping
-    public ResponseEntity<String> deleteProduct(){
-        return deleteProductService.execute(null);
+    @DeleteMapping("/product/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable Integer id){
+
+        return deleteProductService.execute(id);
     }
 }
