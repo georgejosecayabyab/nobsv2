@@ -1,6 +1,7 @@
 package com.example.nobsv2.product.services;
 
 import com.example.nobsv2.Query;
+import com.example.nobsv2.exceptions.ProductNotFoundException;
 import com.example.nobsv2.product.ProductRepository;
 import com.example.nobsv2.product.model.Product;
 import com.example.nobsv2.product.model.ProductDTO;
@@ -30,6 +31,6 @@ public class GetProductByIdService implements Query<Integer, ProductDTO> {
 
         //throw exception
 
-        return null;
+        throw new ProductNotFoundException();
     }
 }
