@@ -1,7 +1,10 @@
 package com.example.nobsv2.exceptions;
 
 public enum ErrorMessages {
-    PRODUCT_NOT_FOUND("Product Not Found");
+    PRODUCT_NOT_FOUND("Product Not Found"),
+    NAME_REQUIRED("Name is required"),
+    DESCRIPTION_LENGTH("Description must be 20 characters"),
+    PRICE_CANNOT_BE_NEGATIVE("Price cannot be empty or negative");
 
     private final String message;
 
