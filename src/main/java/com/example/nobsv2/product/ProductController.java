@@ -20,17 +20,20 @@ public class ProductController {
     private final GetAllProductsService getAllProductsService;
     private final GetProductByIdService getProductByIdService;
     private final DeleteProductService deleteProductService;
+    private final SearchProductService searchProductService;
 
     public ProductController(CreateProductService createProductService,
                              UpdateProductService updateProductService,
                              GetAllProductsService getAllProductsService,
                              GetProductByIdService getProductByIdService,
-                             DeleteProductService deleteProductService) {
+                             DeleteProductService deleteProductService,
+                             SearchProductService searchProductService) {
         this.createProductService = createProductService;
         this.updateProductService = updateProductService;
         this.getAllProductsService = getAllProductsService;
         this.getProductByIdService = getProductByIdService;
         this.deleteProductService = deleteProductService;
+        this.searchProductService = searchProductService;
     }
 
 
@@ -60,6 +63,11 @@ public class ProductController {
     public ResponseEntity<Void> deleteProduct(@PathVariable Integer id){
 
         return deleteProductService.execute(id);
+    }
+
+    @GetMapping("/product/search")
+    public ResponseEntity<List<ProductDTO>> searchProductByName(@RequestParam String name){
+        return searchProductService.execute(name);
     }
 
 
